@@ -1,27 +1,29 @@
 # TaskForkerLib
 
-TaskForkerLib 是面向 .NET 8 的跨平台双向 RPC、远程对象/反射、环境虚拟化启动和进程守护工具库。服务端与客户端使用同一套对象通道，任一端都可以主动发起 RPC。
+English | [简体中文](README.zh-CN.md)
 
-- 双向方法、属性、事件、委托、`ref/out` 原地回写与嵌套回调
-- 复杂对象远程句柄、引用计数、`DummyObject` 与同侧直调/异侧 RPC 的 `RemoteInvoker`
-- 构造器、索引器、泛型、程序集、模块、interface map、generic constraints 和 typed attributes 远程反射
-- `AutoNegotiatingTransport` 按能力与优先级尝试 Named Pipe、UDS、共享内存、Reliable UDP 和 TCP loopback，并在失败后自动回退
-- 共享内存 frame lease 直接承载完整 RPC 帧，同时保留显式原始租约 API
-- Wine、WSL、Box64、Box86 的检测、组合、环境变量、Ready/Ack 环境握手和宿主/来宾路径转换
-- 心跳、正常断开确认、客户端自动退出及服务端有限重试/指数退避重启
-- 独立 Avalonia 服务端与客户端 GUI、`Advanced reflection` 完整验证，以及无 GUI 双进程 smoke 模式
+TaskForkerLib is a cross-platform .NET 8 utility library for bidirectional RPC, remote objects and reflection, virtualized environment launching, and process supervision. The server and client use the same object channel, and either side can initiate RPC calls.
 
-## 文档
+- Bidirectional method, property, event, and delegate invocation, with in-place `ref/out` updates and nested callbacks
+- Remote handles for complex objects, reference counting, `DummyObject`, and `RemoteInvoker` with same-side direct invocation and cross-side RPC
+- Remote reflection for constructors, indexers, generics, assemblies, modules, interface maps, generic constraints, and typed attributes
+- `AutoNegotiatingTransport`, which tries Named Pipes, UDS, shared memory, Reliable UDP, and TCP loopback according to capability and priority, with automatic fallback after failures
+- Shared-memory frame leases that carry complete RPC frames directly, while preserving the explicit raw lease API
+- Detection and composition of Wine, WSL, Box64, and Box86, including environment variables, Ready/Ack environment handshakes, and host/guest path conversion
+- Heartbeats, graceful-disconnect acknowledgement, automatic client exit, and bounded server restart with exponential backoff
+- Standalone Avalonia server and client GUIs, complete `Advanced reflection` validation, and a headless two-process smoke mode
 
-- [完整多文件使用指南](documents/README.md)
-- [示例场景、GUI 与运行验收](documents/20-example-scenarios.md)
-- [ExampleDemo 索引](samples/ExampleDemo/README.md)
-- 上一级目录的 `exampledemo` 是指向 `Codes/samples/ExampleDemo` 的 junction；canonical source 只有这一份
-- [Avalonia 双端示例](samples/ExampleDemo/README-Avalonia.md)
-- [集成测试](tests/TaskForkerLib.Tests)
-- [Windows/Linux/macOS CI 矩阵](.github/workflows/ci.yml)
+## Documentation
 
-## 构建与测试
+- [Complete multi-file usage guide (Chinese)](documents/README.md)
+- [Example scenarios, GUI, and runtime validation (Chinese)](documents/20-example-scenarios.md)
+- [ExampleDemo index (Chinese)](samples/ExampleDemo/README.md)
+- The parent directory's `exampledemo` junction points to `Codes/samples/ExampleDemo`; this directory is the only canonical source
+- [Avalonia server/client example (Chinese)](samples/ExampleDemo/README-Avalonia.md)
+- [Integration tests](tests/TaskForkerLib.Tests)
+- [Windows/Linux/macOS CI matrix](.github/workflows/ci.yml)
+
+## Build and Test
 
 ```powershell
 dotnet restore TaskForkerLib.sln
@@ -29,40 +31,40 @@ dotnet build TaskForkerLib.sln --no-restore --nologo
 dotnet exec --roll-forward LatestMajor tests/TaskForkerLib.Tests/bin/Debug/net8.0/TaskForkerLib.Tests.dll
 ```
 
-Release 验收还包括 `ExampleDemo.Scenario9_DummyReflection`、Unified 八场景、Scenario 2 双进程和 Avalonia 双进程 smoke；具体命令、成功标记和示例限制见[示例场景、GUI 与运行验收](documents/20-example-scenarios.md)。
+Release validation also covers `ExampleDemo.Scenario9_DummyReflection`, all eight Unified scenarios, the Scenario 2 two-process test, and the Avalonia two-process smoke test. See the [example scenarios, GUI, and runtime validation guide (Chinese)](documents/20-example-scenarios.md) for commands, success markers, and example limitations.
 
-单独运行远程反射示例：
+Run the remote reflection example independently:
 
 ```powershell
 dotnet run --project samples/ExampleDemo/ExampleDemo.Scenario9_DummyReflection --no-restore
 ```
 
-成功标记为 `SCENARIO9_PASS`。
+The success marker is `SCENARIO9_PASS`.
 
 ## Avalonia GUI
 
 ```powershell
-# 终端 1
+# Terminal 1
 dotnet run --project samples/ExampleDemo/ExampleDemo.Avalonia.Server
 
-# 终端 2
+# Terminal 2
 dotnet run --project samples/ExampleDemo/ExampleDemo.Avalonia.Client
 ```
 
-无桌面环境可分别添加 `-- --smoke-server` 和 `-- --smoke-client`。客户端会复用 GUI 的八组高级反射验证，成功标记为 `SMOKE_CLIENT_REFLECTION_PASS_COUNT 8`、`SMOKE_CLIENT_PASS`；服务端确认同一远程实例经历 `alive -> disposed` 后输出 `SMOKE_SERVER_PASS`。
+On headless systems, append `-- --smoke-server` and `-- --smoke-client` respectively. The client reuses the GUI's eight advanced reflection checks and reports `SMOKE_CLIENT_REFLECTION_PASS_COUNT 8` and `SMOKE_CLIENT_PASS` on success. The server reports `SMOKE_SERVER_PASS` after confirming that the same remote instance transitions from `alive` to `disposed`.
 
-## 验收边界
+## Validation Boundaries
 
-- `IFrameLeaseConnection` 让 `ObjectChannel` 直接在共享映射区写入/读取完整帧；显式原始数据租约由 `ISharedMemoryLeaseConnection` 提供。后台并发分发和对象序列化仍可能复制或分配，因此不宣称所有 RPC 全链路绝对零拷贝。
-- Wine、WSL、Box64、Box86 是外部运行时，目标机器必须安装它们，或在客户端/服务端配置中提供可执行文件位置。
-- 当前工作区的可执行验收在 Windows 完成；Linux/macOS 由 CI 矩阵覆盖，不能替代对应物理主机上的运行时和桌面部署验收。
+- `IFrameLeaseConnection` allows `ObjectChannel` to write and read complete frames directly in the shared mapped region. Explicit raw-data leases are provided by `ISharedMemoryLeaseConnection`. Background concurrent dispatch and object serialization may still copy or allocate data, so the library does not claim absolute end-to-end zero-copy behavior for every RPC path.
+- Wine, WSL, Box64, and Box86 are external runtimes. They must be installed on the target machine, or their executable locations must be supplied through the client or server configuration.
+- Executable validation in the current workspace was performed on Windows. Linux and macOS are covered by the CI matrix, which does not replace runtime and desktop deployment validation on corresponding physical hosts.
 
-## 作者与许可证
+## Author and License
 
-TaskForkerLib 由 **Balthasar** 开发并维护。
+TaskForkerLib is developed and maintained by **Balthasar**.
 
-本工程采用 [Apache License 2.0](LICENSE) 授权。版权与归属说明见 [NOTICE](NOTICE)。
+This project is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright and attribution information.
 
-## 环境测试声明
+## Platform Testing Status
 
-TaskForkerLib设计可以在多种环境中完成复杂的跨平台进程间rpc，但是请注意截至目前它并没有在MacOS平台上全面测试过。
+TaskForkerLib is designed for complex cross-platform interprocess RPC across multiple environments. It has not yet undergone comprehensive testing on macOS.

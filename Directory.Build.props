@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Balthasar</Authors>
+    <Company>Balthasar</Company>
+    <Copyright>Copyright (c) 2026 Balthasar</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>

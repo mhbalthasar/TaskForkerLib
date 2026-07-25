@@ -1,0 +1,24 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,csx}]
+indent_size = 4
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+[*.{csproj,fsproj,vbproj,props,targets,json,yml,yaml,xml,config}]
+indent_size = 2
+
+[*.{sln,cmd,bat}]
+end_of_line = crlf
+
+[*.{sh,bash,yml,yaml}]
+end_of_line = lf
+
+[*.md]
+trim_trailing_whitespace = false

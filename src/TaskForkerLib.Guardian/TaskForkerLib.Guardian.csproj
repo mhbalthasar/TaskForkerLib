@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TaskForkerLib.Guardian</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TaskForkerLib.Abstractions\TaskForkerLib.Abstractions.csproj" />
+    <ProjectReference Include="..\TaskForkerLib.Transport\TaskForkerLib.Transport.csproj" />
+    <ProjectReference Include="..\TaskForkerLib.Remoting\TaskForkerLib.Remoting.csproj" />
+    <ProjectReference Include="..\TaskForkerLib.Configuration\TaskForkerLib.Configuration.csproj" />
+    <ProjectReference Include="..\TaskForkerLib.Launcher\TaskForkerLib.Launcher.csproj" />
+  </ItemGroup>
+</Project>

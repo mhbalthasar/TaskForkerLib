@@ -1,0 +1,39 @@
+# Normalize text while preserving platform checkout preferences.
+* text=auto
+
+# Improve GitHub diffs for .NET sources and project files.
+*.cs diff=csharp
+*.csx diff=csharp
+*.csproj text
+*.fsproj text
+*.vbproj text
+*.props text
+*.targets text
+*.sln text eol=crlf
+
+# Keep scripts and GitHub metadata predictable across platforms.
+*.sh text eol=lf
+*.bash text eol=lf
+*.ps1 text
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text
+*.xml text
+*.config text
+*.md text
+
+# Binary assets must never receive line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.7z binary
+*.dll binary
+*.exe binary
+*.pdb binary

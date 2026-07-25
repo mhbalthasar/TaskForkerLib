@@ -1,0 +1,33 @@
+{
+  "server": {
+    "endpoint": "taskforker://localhost/demo-unified",
+    "transport": "auto",
+    "max_clients": 10
+  },
+  "client": {
+    "server_endpoint": "taskforker://localhost/demo-unified",
+    "transport": "auto",
+    "needs_windows_vm": false,
+    "needs_x64_vm": false,
+    "auto_terminate_on_lost": true,
+    "reconnect_enabled": false
+  },
+  "launcher": {
+    "wine_path": "",
+    "wine_arch": "win64",
+    "wine_prefix": "",
+    "box64_path": "",
+    "client_executable": "ExampleDemo.Unified.exe",
+    "client_args": "--client"
+  },
+  "guardian": {
+    "heartbeat_interval_ms": 1000,
+    "dead_threshold_ms": 3000,
+    "enable_reconnect": false
+  },
+  "remoting": {
+    "known_simple_types": [],
+    "proxy_cache_enabled": true,
+    "max_in_flight_calls": 1024
+  }
+}
